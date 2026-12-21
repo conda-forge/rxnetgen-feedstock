@@ -49,7 +49,7 @@ about:
   description: |
     The reaction network generator & event table exploration.
   license: GPL-3.0-or-later
-  license_file: src/LICENSE
+  license_file: LICENSE
   repository: https://github.com/LiuGaoyong/RXNetGen
 
 extra:
