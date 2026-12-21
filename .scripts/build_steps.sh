@@ -51,7 +51,7 @@ mv "${MINIFORGE_HOME}"/conda-meta/history "${MINIFORGE_HOME}"/conda-meta/history
 echo > "${MINIFORGE_HOME}"/conda-meta/history
 "${MICROMAMBA_EXE}" install --yes --root-prefix "${MAMBA_ROOT_PREFIX}" --prefix "${MINIFORGE_HOME}" \
     --override-channels --channel conda-forge --strict-channel-priority \
-    pip  rattler-build conda-forge-ci-setup=4 "conda-build>=26.3"
+    pip  python=3.14 rattler-build conda-forge-ci-setup=4 "conda-build>=26.3"
 
 ( endgroup "Provisioning base env with micromamba" ) 2> /dev/null
 
@@ -108,6 +108,7 @@ echo Building recipe
 #   - --clobber-file vs. none
 #   - none vs. --target-platform
 #   - --extra-meta a=b c=d vs. --extra-meta a=b --extra-meta c=d
+#   - channel_priority picked up via cf-ci-setup vs. --channel-priority
 
 rattler-build build \
     --recipe "${RECIPE_ROOT}" \
@@ -117,6 +118,7 @@ rattler-build build \
     --target-platform "${HOST_PLATFORM}" \
     --extra-meta flow_run_id="${flow_run_id:-}" \
     --extra-meta remote_url="${remote_url:-}" \
+    --channel-priority strict \
     --extra-meta sha="${sha:-}"
 
 ( startgroup "Inspecting artifacts" ) 2> /dev/null
