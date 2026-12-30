@@ -1,5 +1,5 @@
 context:
-  version: "0.1.0"
+  version: "0.1.1"
   python_min: "3.12"
 
 package:
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://github.com/LiuGaoyong/RXNetGen/releases/download/v${{ version }}/rxnetgen-${{ version }}.tar.gz
-  sha256: 6000f66b495ab4df6c180d2969655ae93b8fc7e6131ffdf60616eb05b0c925b2
+  sha256: 5671471db4181a5e357621bd240ee84fdc6760c1bc9f45445b6d024e11e84af6
 
 build:
   noarch: python
